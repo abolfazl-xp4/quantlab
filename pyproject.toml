@@ -39,7 +39,7 @@ bnb = ["bitsandbytes"]
 gptq = ["gptqmodel"]
 test-gguf = ["llama-cpp-python"]
 all = ["bitsandbytes", "gptqmodel", "llama-cpp-python"]
-dev = ["pytest>=8", "ruff>=0.5", "pre-commit"]
+dev = ["pytest>=8", "ruff>=0.17.6", "pre-commit"]
 
 [project.scripts]
 quantlab = "quantlab.app:main"
