@@ -1,0 +1,15 @@
+# Runtime dependencies (the same list lives in pyproject.toml).
+# Prefer:  pip install -e ".[all]"
+gradio>=5.0
+huggingface_hub>=0.25
+transformers>=4.45
+torch
+accelerate
+sentencepiece
+protobuf
+numpy
+datasets
+# Optional backends:
+# bitsandbytes      # BitsAndBytes (NVIDIA GPU)
+# gptqmodel         # GPTQ
+# llama-cpp-python  # testing GGUF models inside the UI

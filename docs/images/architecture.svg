@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="QuantLab architecture">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <style>
+      .box{fill:#111827;stroke:#475569;stroke-width:2}
+      .t{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;fill:#e5e7eb;font-size:20px;font-weight:600}
+      .s{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;fill:#94a3b8;font-size:15px}
+      .h{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;fill:#94a3b8;font-size:14px;letter-spacing:2px}
+      .l{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="460" rx="20" fill="#0b1020"/>
+  <text x="40" y="44" class="h">QUANTLAB PIPELINE</text>
+
+  <rect class="box" x="40" y="150" width="210" height="150" rx="14"/>
+  <text x="145" y="195" text-anchor="middle" class="t">Model source</text>
+  <text x="145" y="226" text-anchor="middle" class="s">Hugging Face repo id</text>
+  <text x="145" y="248" text-anchor="middle" class="s">Local folder</text>
+  <text x="145" y="270" text-anchor="middle" class="s">.gguf file</text>
+
+  <rect class="box" x="300" y="150" width="210" height="150" rx="14"/>
+  <text x="405" y="195" text-anchor="middle" class="t">Gradio UI</text>
+  <text x="405" y="226" text-anchor="middle" class="s">options · size estimate</text>
+  <text x="405" y="248" text-anchor="middle" class="s">live log stream</text>
+  <text x="405" y="270" text-anchor="middle" class="s">(app.py)</text>
+
+  <rect class="box" x="560" y="150" width="210" height="150" rx="14"/>
+  <text x="665" y="195" text-anchor="middle" class="t">Core</text>
+  <text x="665" y="226" text-anchor="middle" class="s">resolve / download</text>
+  <text x="665" y="248" text-anchor="middle" class="s">job runner (thread)</text>
+  <text x="665" y="270" text-anchor="middle" class="s">(core.py)</text>
+
+  <rect class="box" x="840" y="70" width="320" height="86" rx="14" style="stroke:#6366f1"/>
+  <text x="1000" y="106" text-anchor="middle" class="t">GGUF · llama.cpp</text>
+  <text x="1000" y="132" text-anchor="middle" class="s">convert_hf_to_gguf → llama-quantize</text>
+  <rect class="box" x="840" y="187" width="320" height="86" rx="14" style="stroke:#22d3ee"/>
+  <text x="1000" y="223" text-anchor="middle" class="t">BitsAndBytes</text>
+  <text x="1000" y="249" text-anchor="middle" class="s">NF4 · FP4 · INT8 (transformers)</text>
+  <rect class="box" x="840" y="304" width="320" height="86" rx="14" style="stroke:#a78bfa"/>
+  <text x="1000" y="340" text-anchor="middle" class="t">GPTQ</text>
+  <text x="1000" y="366" text-anchor="middle" class="s">gptqmodel + calibration data</text>
+
+  <rect class="box" x="560" y="350" width="210" height="80" rx="14"/>
+  <text x="665" y="384" text-anchor="middle" class="t">workspace/outputs</text>
+  <text x="665" y="408" text-anchor="middle" class="s">.gguf · HF-format folders</text>
+
+  <path class="l" d="M250 225H298"/>
+  <path class="l" d="M510 225H558"/>
+  <path class="l" d="M770 205C805 205 805 113 838 113"/>
+  <path class="l" d="M770 225H838"/>
+  <path class="l" d="M770 245C805 245 805 347 838 347"/>
+  <path class="l" d="M1000 392V420H772"/>
+  <path class="l" d="M665 350V302"/>
+  <text x="40" y="420" class="s">Outputs can be tested in the UI or uploaded to the Hugging Face Hub.</text>
+</svg>

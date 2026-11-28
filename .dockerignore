@@ -1,0 +1,10 @@
+.git
+.github
+.venv
+workspace
+llama.cpp
+docs
+tests
+__pycache__
+*.gguf
+*.safetensors
