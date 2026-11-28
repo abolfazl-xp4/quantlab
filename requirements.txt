@@ -1,7 +1,7 @@
 # Runtime dependencies (the same list lives in pyproject.toml).
 # Prefer:  pip install -e ".[all]"
 gradio>=5.0
-huggingface_hub>=0.25
+huggingface_hub>=2.4.0
 transformers>=4.45
 torch
 accelerate
