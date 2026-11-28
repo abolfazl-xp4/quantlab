@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# QuantLab runtime data (models are huge — never commit them)
+workspace/
+llama.cpp/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+
+# Gradio / secrets
+.gradio/
+flagged/
+.env
+.env.*
+*.token
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

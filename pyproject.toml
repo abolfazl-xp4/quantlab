@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantlab"
+version = "0.1.0"
+description = "A GUI for quantizing local language models (GGUF, BitsAndBytes, GPTQ)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "QuantLab contributors" }]
+keywords = ["llm", "quantization", "gguf", "llama.cpp", "gptq", "bitsandbytes", "gradio", "huggingface"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "gradio>=5.0",
+  "huggingface_hub>=0.25",
+  "transformers>=4.45",
+  "torch",
+  "accelerate",
+  "sentencepiece",
+  "protobuf",
+  "numpy",
+  "datasets",
+]
+
+[project.optional-dependencies]
+bnb = ["bitsandbytes"]
+gptq = ["gptqmodel"]
+test-gguf = ["llama-cpp-python"]
+all = ["bitsandbytes", "gptqmodel", "llama-cpp-python"]
+dev = ["pytest>=8", "ruff>=0.5", "pre-commit"]
+
+[project.scripts]
+quantlab = "quantlab.app:main"
+
+[project.urls]
+Homepage = "https://github.com/abolfazl-xp4/quantlab"
+Issues = "https://github.com/abolfazl-xp4/quantlab/issues"
+Changelog = "https://github.com/abolfazl-xp4/quantlab/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
